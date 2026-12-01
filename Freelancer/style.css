@@ -1,0 +1,312 @@
+/* General Page Design */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #164e63;
+}
+
+h2 {
+    text-align: center;
+    color: #333333;
+}
+
+
+/* Form Design */
+
+form {
+    background-color: white;
+    max-width: 400px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #cccccc;
+}
+
+label {
+    font-weight: bold;
+    color: #333333;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+input[type="submit"] {
+    background-color: #164e63;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #0e7490;
+}
+
+form button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #269bb5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+form button[type="submit"]:hover {
+    background-color: #197b91;
+}
+
+form p a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #269bb5;
+    text-decoration: none;
+}
+
+
+/* Freelancer Profile */
+
+.profile {
+    background-color: white;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.profile h2 {
+    text-align: left;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.profile h3 {
+    border-top: 1px solid #dddddd;
+    padding-top: 20px;
+    color: #333333;
+}
+
+.profile p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.profile ul {
+    padding-left: 20px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.profile a {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #28647a;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.profile a:hover {
+    background-color: #194b60;
+}
+
+.profile form {
+    box-shadow: none;
+    padding: 0;
+}
+
+
+/* Profile Buttons */
+
+.profile-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.profile-buttons a,
+.profile-buttons .logout-form button.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 45px;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: normal;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+
+.profile-buttons a {
+    background-color: #269bb5;
+}
+
+.profile-buttons a:hover {
+    background-color: #197b91;
+}
+
+
+/* Logout Button */
+
+.profile-buttons form.logout-form {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.profile-buttons .logout-form button.logout-btn {
+    background-color: #dc3545;
+    max-width: none;
+}
+
+.profile-buttons .logout-form button.logout-btn:hover {
+    background-color: #b02a37;
+}
+
+
+/* Skills Management */
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.skill-row form {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.skill-row form button.remove-btn {
+    width: auto;
+    padding: 8px 12px;
+    margin: 0;
+    background-color: #dc3545;
+    color: white;
+    font-size: 13px;
+    border: none;
+    border-radius: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.skill-row form button.remove-btn:hover {
+    background-color: #b02a37;
+}
+
+
+/* Table Design */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #164e63;
+    color: white;
+}
+
+
+/* Remove Button */
+
+.remove {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove:hover {
+    background-color: #991b1b;
+}
+
+
+/* Login Page */
+
+.login-form button.login-btn {
+    display: block;
+    width: 100%;
+    height: 45px;
+    margin-top: 20px;
+    background-color: #269bb5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-form button.login-btn:hover {
+    background-color: #197b91;
+}
+
+.login-form p.register-text {
+    font-size: 12px;
+    text-align: center;
+    color: #666666;
+    margin-top: 15px;
+}
+
+.login-form p.register-text a {
+    display: inline;
+    font-size: 12px;
+    margin: 0;
+    color: #269bb5;
+    text-decoration: none;
+}

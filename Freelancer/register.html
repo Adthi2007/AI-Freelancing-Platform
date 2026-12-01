@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freelancer Registration</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+</head>
+<body>
+
+    <h1>AI Freelancing Platform</h1>
+
+    <h2>Freelancer Registration</h2>
+
+    <form action="register.php" method="POST">
+
+        <label for="fullname">Full Name:</label><br>
+        <input type="text" id="fullname" name="fullname" maxlength="100" required>
+        <br><br>
+
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" maxlength="100" required>
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="8" required>
+
+        <label for="phone">Phone Number:</label><br>
+        <input type="tel" id="phone" name="phone" maxlength="20">
+        <br><br>
+
+        <label for="country">Country:</label><br>
+        <input type="text" id="country" name="country" maxlength="50">
+        <br><br>
+
+        <label for="bio">Bio:</label><br>
+        <textarea id="bio" name="bio" rows="5" cols="30" maxlength="500"></textarea>
+        <br><br>
+
+        <input type="submit" value="Register">
+
+    </form>
+
+</body>
+</html>
