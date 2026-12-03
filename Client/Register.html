@@ -1,0 +1,44 @@
+<html>
+    <head>
+        <title>Client Registration</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <div class="registration-box">
+
+            <h2>Client Registration</h2>
+            <p>Create your account here.</p>
+
+            <form action="register.php" method="post">
+
+                <label>First Name:</label>
+                <input type="text" name="first_name" required>
+
+                <label>Last Name:</label>
+                <input type="text" name="last_name" required>
+
+                <label>Email:</label>
+                <input type="email" name="email" required>
+
+                <label>Contact No:</label>
+                <input type="text" name="contact" required>
+
+                <label>Address:</label>
+                <textarea name="address" required></textarea>
+
+                <label>Password:</label>
+                <input type="password" name="password" required>
+
+                <button type="submit" name="Register">
+                    Register
+                </button>
+
+                <p>Already have an account?
+                    <a href="Client-login.html">Login</a>
+                </p>
+                
+            </form>
+        </div>
+    </body>
+</html>
