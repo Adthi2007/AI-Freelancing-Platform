@@ -1,0 +1,170 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #172554;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    max-width: 600px;
+    margin: 30px auto;
+    border-radius: 10px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.success {
+    color: green;
+}
+
+.error {
+    color: red;
+}
+
+
+/* Review Proposals Page */
+
+.proposal-container {
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.proposal-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.proposal-card h2 {
+    color: #172554;
+    margin-top: 0;
+}
+
+.proposal-card p {
+    line-height: 1.6;
+    color: #333;
+}
+
+.status {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.accept-btn {
+    background: #16a34a;
+    margin-right: 10px;
+}
+
+.accept-btn:hover {
+    background: #15803d;
+}
+
+.reject-btn {
+    background: #dc2626;
+}
+
+.reject-btn:hover {
+    background: #b91c1c;
+}
+
+.processed-message {
+    color: #64748b;
+    font-weight: bold;
+}
+
+.no-proposals {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+
+/* Submit Proposal Page Improvements */
+
+form {
+    max-width: 700px;
+    padding: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Form labels */
+label {
+    margin-bottom: 8px;
+}
+
+/* Input focus effect */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Success message */
+.success {
+    background: #dcfce7;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px auto;
+    max-width: 700px;
+}
+
+/* Error message */
+.error {
+    background: #fee2e2;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px auto;
+    max-width: 700px;
+}
