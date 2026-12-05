@@ -1,0 +1,126 @@
+
+:root {
+    --espresso: #30251F;
+    --champagne: #A17C55;
+    --cream: #F5EFE6;
+    --white: #FFFFFF;
+    --border: #DDD0C0;
+    --hover: #80603F;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--cream) !important;
+    color: var(--espresso);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: var(--espresso);
+    font-weight: 600;
+}
+
+/* Navigation */
+
+header, nav, .navbar, .sidebar {
+    background: var(--espresso) !important;
+    color: white !important;
+}
+
+header a, nav a, .navbar a, .sidebar a,
+header h1, header h2, .sidebar h2 {
+    color: white !important;
+}
+
+/* Cards */
+
+.card, .project-card, .login-box,
+.login-container, .form-container,
+.dashboard-card {
+    background: white !important;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px
+        rgba(48, 37, 31, 0.08);
+}
+
+/* Buttons */
+
+button, .btn, .button, .btn-primary,
+input[type="submit"], .card > a {
+    background: var(--hover) !important;
+    color: white !important;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+button:hover, .btn:hover, .button:hover,
+input[type="submit"]:hover, .card > a:hover {
+    background: var(--espresso) !important;
+}
+
+/* Input Fields */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="hidden"]):not([type="button"]),
+select, textarea {
+    background: white;
+    color: var(--espresso);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--champagne);
+}
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+}
+
+th {
+    background: var(--espresso) !important;
+    color: white !important;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) {
+    background: #FAF7F2;
+}
+
+tbody tr:hover {
+    background: #EDE3D5;
+}
+
+a {
+    color: var(--hover);
+}
+
+footer {
+    color: var(--hover);
+    text-align: center;
+    padding: 20px;
+}
