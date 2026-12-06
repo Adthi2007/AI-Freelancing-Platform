@@ -1,0 +1,108 @@
+name: Project tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: PHP syntax
+        run: |
+          find . -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+      - name: Homepage links
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          links = re.findall(r'href="([^"]+)"', Path('index.php').read_text())
+          assert links, 'No homepage links found'
+          for link in links:
+              assert Path(link).is_file(), f'Missing homepage target: {link}'
+              print('PASS:', link)
+          PY
+
+  sql-and-php:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DB_SERVER: '127.0.0.1,1433'
+      DB_NAME: AIFreelanceDB
+      DB_USER: sa
+      DB_PASSWORD: 'LocalCiOnly_2026!Test'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: sqlsrv, pdo_sqlsrv
+          coverage: none
+      - name: Start disposable SQL Server
+        run: |
+          docker run -d --name ci-sql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$DB_PASSWORD" -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          ready=0
+          for i in $(seq 1 60); do
+            if docker exec ci-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -b -Q "SELECT 1" >/dev/null 2>&1; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" != 1 ]; then docker logs ci-sql; exit 1; fi
+      - name: Install database from scratch
+        run: |
+          docker cp AIFreelanceDB_Final.sql ci-sql:/tmp/install.sql
+          docker exec ci-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -b -i /tmp/install.sql
+      - name: Verify schema and SQL functions
+        run: |
+          cat > /tmp/check.sql <<'SQL'
+          SET NOCOUNT ON;
+          IF (SELECT COUNT(*) FROM sys.tables WHERE schema_id = SCHEMA_ID('dbo') AND name IN ('AI_Service','Freelancer_Service','Client','Project','Proposal','Project_Assignment','Freelancer','AdminUser','AI_Skill','Freelancer_Skill','Payment','Project_Requirement','Review','ServiceCategory')) <> 14
+              THROW 51000, 'Expected 14 tables', 1;
+          IF OBJECT_ID('dbo.GetTotalSkills','FN') IS NULL OR OBJECT_ID('dbo.GetProjectPaidAmount','FN') IS NULL
+              THROW 51001, 'Missing SQL functions', 1;
+          IF EXISTS (SELECT 1 FROM dbo.Freelancer f WHERE dbo.GetTotalSkills(f.FreelancerID) <> (SELECT COUNT(*) FROM dbo.Freelancer_Skill s WHERE s.FreelancerID=f.FreelancerID))
+              THROW 51002, 'Skill count mismatch', 1;
+          IF EXISTS (SELECT 1 FROM dbo.Project p WHERE dbo.GetProjectPaidAmount(p.ProjectID) <> (SELECT COALESCE(SUM(Amount),0) FROM dbo.Payment x WHERE x.ProjectID=p.ProjectID AND x.PaymentStatus='Completed'))
+              THROW 51003, 'Payment total mismatch', 1;
+          IF dbo.GetTotalSkills(-1) <> 0 OR dbo.GetProjectPaidAmount(-1) <> 0
+              THROW 51004, 'Empty result mismatch', 1;
+          IF OBJECT_ID('dbo.vw_FreelancerAIServices','V') IS NULL OR OBJECT_ID('dbo.vw_AdminProjectReport','V') IS NULL
+              THROW 51005, 'Missing database views', 1;
+          SELECT TOP (0) * FROM dbo.vw_FreelancerAIServices;
+          SELECT TOP (0) * FROM dbo.vw_AdminProjectReport;
+          PRINT 'PASS: schema, views and SQL functions';
+          SQL
+          docker cp /tmp/check.sql ci-sql:/tmp/check.sql
+          docker exec ci-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -b -d AIFreelanceDB -i /tmp/check.sql
+      - name: Verify six PHP database connections
+        run: |
+          php -m | grep -ix sqlsrv
+          php -m | grep -ix pdo_sqlsrv
+          for file in Freelancer/db.php Client/db.php Project/Project/db.php Proposal/db.php Payment_Review/includes/db.php Admin/includes/db.php; do
+            echo "Testing $file"
+            output=$(php -r 'require $argv[1]; if ($conn instanceof PDO) { $v=$conn->query("SELECT 1")->fetchColumn(); } else { $q=sqlsrv_query($conn,"SELECT 1"); if ($q===false) exit(1); $v=sqlsrv_fetch_array($q,SQLSRV_FETCH_NUMERIC)[0]; } if ((int)$v!==1) exit(1); echo "CONNECTION_OK";' "$file")
+            test "$output" = CONNECTION_OK
+          done
+      - name: Homepage HTTP smoke test
+        run: |
+          php -S 127.0.0.1:8080 -t . >/tmp/php-server.log 2>&1 &
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:8080/index.php >/tmp/home.html; then break; fi
+            sleep 1
+          done
+          grep -q 'AI Freelancing Platform' /tmp/home.html
+          curl -fsS http://127.0.0.1:8080/Freelancer/login.html >/dev/null
+          curl -fsS http://127.0.0.1:8080/Client/Client-login.html >/dev/null
+      - name: Stop disposable database
+        if: always()
+        run: docker rm -f ci-sql || true
