@@ -52,7 +52,7 @@
             color: #555;
         }
     </style>
-    <link rel="stylesheet" href="/AIFreelance_Final/common.css">
+    <link rel="stylesheet" href="common.css">
 </head>
 
 <body>
@@ -76,7 +76,7 @@
 
     <div class="card">
         <h2>Project Management</h2>
-        <a href="Project/browse_projects.php">Browse Projects</a>
+        <a href="Project/Project/browse_projects.php">Browse Projects</a>
     </div>
 
     <div class="card">
@@ -86,7 +86,7 @@
 
     <div class="card">
         <h2>Payment & Review</h2>
-        <a href="PaymentReview/index.php">Payments and Reviews</a>
+        <a href="Payment_Review/index.php">Payments and Reviews</a>
     </div>
 
     <div class="card">
