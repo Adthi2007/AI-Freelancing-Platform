@@ -3,7 +3,7 @@
 session_start();
 
 if (!isset($_SESSION['FreelancerID'])) {
-    header("Location: login.php");
+    header("Location: ../Freelancer/login.html");
     exit();
 }
 

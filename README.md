@@ -126,7 +126,7 @@ Adjust the folder name or port to your local setup. Prefer configuring Apache's 
 
 ## Testing
 
-Use disposable test data. Verify registration, login, profiles and skills, client services, project posting, proposals, assignments, payments, reviews and admin reports. Inspect and restrict the admin setup page before use. The existing automated workflow requires path adjustments following the folder reorganization; successful full runtime testing has not been established.
+Use disposable test data. Verify registration, login, profiles and skills, client services, project posting, proposals, assignments, payments, reviews and admin reports. Inspect and restrict the admin setup page before use. The automated GitHub Actions workflow checks PHP syntax, shared stylesheet paths, homepage links, database installation, SQL functions, database connections and basic HTTP access. Review the latest workflow result; passing smoke tests does not establish full end-to-end functionality.
 
 ## Contributors
 

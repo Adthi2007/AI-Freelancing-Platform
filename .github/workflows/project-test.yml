@@ -22,15 +22,36 @@ jobs:
       - name: PHP syntax
         run: |
           find . -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+      - name: Shared stylesheet and registration link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('frontend')
+          assert (root/'common.css').is_file()
+          page = root/'Client/Client-login.html'
+          source = page.read_text()
+          assert 'href="../common.css"' in source and 'Register Now' in source
+          assert (page.parent/'../common.css').resolve().is_file()
+          assert (page.parent/'Register.html').is_file()
+          for file in root.rglob('*'):
+              if file.suffix.lower() not in {'.php', '.html', '.css'}: continue
+              data = file.read_text(encoding='utf-8-sig')
+              for match in re.finditer(r'''(?:href\s*=\s*|url\(\s*)["']([^"']*common\.css)["']''', data):
+                  link = match.group(1)
+                  assert not link.startswith('/'), f'Non-portable shared stylesheet in {file}: {link}'
+                  assert (file.parent/link).is_file(), f'Missing stylesheet in {file}: {link}'
+          print('PASS: shared stylesheet paths and client registration link')
+          PY
       - name: Homepage links
         run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
-          links = re.findall(r'href="([^"]+)"', Path('index.php').read_text())
+          links = re.findall(r'href="([^"]+)"', Path('frontend/index.php').read_text())
           assert links, 'No homepage links found'
           for link in links:
-              assert Path(link).is_file(), f'Missing homepage target: {link}'
+              assert (Path('frontend') / link).is_file(), f'Missing homepage target: {link}'
               print('PASS:', link)
           PY
 
@@ -60,7 +81,7 @@ jobs:
           if [ "$ready" != 1 ]; then docker logs ci-sql; exit 1; fi
       - name: Install database from scratch
         run: |
-          docker cp AIFreelanceDB_Final.sql ci-sql:/tmp/install.sql
+          docker cp database/AIFreelanceDB_Final.sql ci-sql:/tmp/install.sql
           docker exec ci-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -b -i /tmp/install.sql
       - name: Verify schema and SQL functions
         run: |
@@ -88,14 +109,14 @@ jobs:
         run: |
           php -m | grep -ix sqlsrv
           php -m | grep -ix pdo_sqlsrv
-          for file in Freelancer/db.php Client/db.php Project/Project/db.php Proposal/db.php Payment_Review/includes/db.php Admin/includes/db.php; do
+          for file in frontend/Freelancer/db.php frontend/Client/db.php frontend/Project/Project/db.php frontend/Proposal/db.php frontend/Payment_Review/includes/db.php frontend/Admin/includes/db.php; do
             echo "Testing $file"
             output=$(php -r 'require $argv[1]; if ($conn instanceof PDO) { $v=$conn->query("SELECT 1")->fetchColumn(); } else { $q=sqlsrv_query($conn,"SELECT 1"); if ($q===false) exit(1); $v=sqlsrv_fetch_array($q,SQLSRV_FETCH_NUMERIC)[0]; } if ((int)$v!==1) exit(1); echo "CONNECTION_OK";' "$file")
             test "$output" = CONNECTION_OK
           done
       - name: Homepage HTTP smoke test
         run: |
-          php -S 127.0.0.1:8080 -t . >/tmp/php-server.log 2>&1 &
+          php -S 127.0.0.1:8080 -t frontend >/tmp/php-server.log 2>&1 &
           for i in $(seq 1 15); do
             if curl -fsS http://127.0.0.1:8080/index.php >/tmp/home.html; then break; fi
             sleep 1

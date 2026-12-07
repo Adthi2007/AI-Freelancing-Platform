@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['FreelancerID'])) {
-    header("Location: login.php");
+    header("Location: ../Freelancer/login.html");
     exit();
 }
 ?>
@@ -31,8 +31,8 @@ if (!isset($_SESSION['FreelancerID'])) {
 
                 <div class="logout-buttons">
 
-                    <a href="profile.php" class="logout-no"> Cancel </a>
-                    <a href="freelancer-service-logout-process.php" class="logout-yes"> Yes, Logout </a>
+                    <a href="freelancer-services.php" class="logout-no"> Cancel </a>
+                    <a href="freelance-service-logout-process.php" class="logout-yes"> Yes, Logout </a>
 
                 </div>
 

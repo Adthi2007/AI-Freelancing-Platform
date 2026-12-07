@@ -12,7 +12,7 @@ if ($role === 'Admin') {
     $stmt->execute();
 } else {
     if (!isset($_SESSION['FreelancerID'])) {
-        header("Location: login.php");
+        header("Location: ../Freelancer/login.html");
         exit();
     }
 
@@ -40,10 +40,10 @@ $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="sidebar">
             <h2>AI Projects and Services Freelancing Platform</h2>
 
-            <a href="profile.php">My Profile</a>
-            <a href="skills.php">My Skills</a>
+            <a href="../Freelancer/profile.php">My Profile</a>
+            <a href="../Freelancer/skills.php">My Skills</a>
             <a href="freelancer-services.php" class="active">My Services</a>
-            <a href="freelancer-service-logout.php">Logout</a>
+            <a href="freelancer-services_logout.php">Logout</a>
         </div>
 
         <div class="main">
