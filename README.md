@@ -31,3 +31,10 @@ Connection files: `Freelancer/db.php`, `Client/db.php` (PDO), `Project/Project/d
 - Admin: test authorized login and reporting. Inspect `Admin/admin/setup_admin.php` before using it locally to initialize an administrator; restrict or remove setup access afterwards.
 
 Test with disposable data on a fresh local database. The integrated application requires end-to-end testing on PHP and SQL Server before submission; the repository repair alone is not evidence of passing runtime tests.
+
+## Organized project files
+
+- [Database scripts](database/README.md): schema, sample catalog data, functions, views, procedures and triggers.
+- [Documentation index](docs/README.md): database features and documentation guidance.
+- The six PHP modules remain in their existing directories to preserve their relative paths.
+- The root SQL export remains the combined installation option. Do not run both SQL installation methods against the same database.
