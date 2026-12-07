@@ -1,2 +1,5 @@
-*.sql linguist-language=SQL
-*.php linguist-language=PHP
+# GitHub Linguist display overrides (source files remain unchanged).
+**/*.sql linguist-language=SQL linguist-detectable=true
+**/*.php linguist-language=PHP linguist-detectable=true
+**/*.html linguist-language=HTML linguist-detectable=true
+**/*.css linguist-language=CSS linguist-detectable=true
