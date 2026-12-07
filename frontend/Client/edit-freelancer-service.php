@@ -72,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <head>
         <title>Edit Freelancer Service</title>
         <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="../common.css">
     </head>
     <body>
         <div class="main service-form-page">

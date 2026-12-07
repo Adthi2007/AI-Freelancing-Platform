@@ -12,6 +12,7 @@ if (!isset($_SESSION['ClientID'])) {
 <head>
     <title>AI Connect Dashboard</title>
     <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="../common.css">
 </head>
 
 <body>

@@ -36,6 +36,7 @@ $initials = strtoupper(
     <head>
         <title>Client Profile</title>
         <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="../common.css">
     </head>
 
     <body>

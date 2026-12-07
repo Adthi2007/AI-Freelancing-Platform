@@ -23,6 +23,7 @@ $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <head>
         <title>AI Services</title>
         <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="../common.css">
     </head>
     <body>
         <div class="sidebar">

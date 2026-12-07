@@ -11,6 +11,7 @@ if (!isset($_SESSION['ClientID'])) {
     <head>
         <title>Settings</title>
         <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="../common.css">
     </head>
 
     <body>

@@ -11,6 +11,7 @@ if (!isset($_SESSION['FreelancerID'])) {
 <head>
     <title>Logout</title>
     <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="../common.css">
 </head>
 
 <body>

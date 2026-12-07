@@ -33,6 +33,7 @@ $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <head>
         <title>Freelancer Services</title>
         <link rel="stylesheet" href="profile.css?v=5">
+    <link rel="stylesheet" href="../common.css">
     </head>
 
     <body>
