@@ -51,7 +51,7 @@ if ($skills === false) {
 <head>
     <title>Freelancer Profile</title>
     <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+<link rel="stylesheet" href="../common.css">
 </head>
 
 <body>

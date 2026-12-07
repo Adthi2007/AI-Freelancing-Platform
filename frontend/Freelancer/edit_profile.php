@@ -37,7 +37,7 @@ if (!$freelancer) {
 <head>
     <title>Edit Freelancer Profile</title>
     <link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+<link rel="stylesheet" href="../common.css">
 </head>
 
 <body>

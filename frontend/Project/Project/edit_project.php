@@ -53,7 +53,7 @@ if (!$project) {
 <head>
     <title>Edit Project</title>
     <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+<link rel="stylesheet" href="../../common.css">
 </head>
 <body>
 

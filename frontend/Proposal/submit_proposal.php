@@ -72,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <!-- Connect CSS file -->
     <link rel="stylesheet" href="style.css">
 
-<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+<link rel="stylesheet" href="../common.css">
 </head>
 
 <body>

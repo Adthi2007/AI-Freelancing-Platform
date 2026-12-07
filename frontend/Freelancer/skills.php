@@ -41,7 +41,7 @@ if ($availableSkills === false || $currentSkills === false) {
 <head>
     <title>Manage Skills</title>
     <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+<link rel="stylesheet" href="../common.css">
 </head>
 
 <body>

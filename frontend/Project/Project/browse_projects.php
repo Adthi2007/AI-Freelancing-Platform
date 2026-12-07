@@ -34,7 +34,7 @@ function e($value) {
     <title>Browse Projects | AI Freelance</title>
 
     <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+<link rel="stylesheet" href="../../common.css">
 </head>
 
 <body>

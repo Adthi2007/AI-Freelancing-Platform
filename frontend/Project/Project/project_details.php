@@ -54,7 +54,7 @@ $postedDate = $project["CreatedDate"] instanceof DateTime
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Details | AI Freelance</title>
     <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="/AIFreelance_Final/common.css">
+<link rel="stylesheet" href="../../common.css">
 </head>
 <body>
 
